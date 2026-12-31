@@ -11,10 +11,12 @@ jobs:
 
       - name: Compile
         working-directory: src
-        run: make -j build ARCH=x86-64-modern COMP=clang
+        run: make -j build ARCH=x86-64-modern COMP=mingw CXXFLAGS="-DNNUE_EMBEDDING_OFF"
 
       - name: Upload Binary
         uses: actions/upload-artifact@v4
         with:
           name: badfish-windows
-          path: src/stockfish.exe
+          path: |
+            src/stockfish.exe
+            src/*.nnue
