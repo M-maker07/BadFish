@@ -11,7 +11,7 @@ jobs:
 
       - name: Compile
         working-directory: src
-        run: make build ARCH=x86-64-modern
+        run: make -j build ARCH=x86-64-modern COMP=mingw optimize=no
 
       - name: Upload Binary
         uses: actions/upload-artifact@v4
