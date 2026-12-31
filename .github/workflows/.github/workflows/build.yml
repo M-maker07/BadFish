@@ -1,0 +1,34 @@
+name: Build WorstFish
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x86-64-modern
+            exe: stockfish.exe
+          - os: ubuntu-latest
+            arch: x86-64-modern
+            exe: stockfish
+          - os: macos-latest
+            arch: apple-silicon
+            exe: stockfish
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile
+        working-directory: src
+        run: make build ARCH=${{ matrix.arch }}
+
+      - name: Upload Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: worstfish-${{ matrix.os }}
+          path: src/${{ matrix.exe }}
