@@ -1,0 +1,20 @@
+name: Build BadFish
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile
+        working-directory: src
+        run: make build ARCH=x86-64-modern
+
+      - name: Upload Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: badfish-windows
+          path: src/stockfish.exe
